@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seni Seviyorum 💕</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #210a41 0%, #1a1147 100%);
+            overflow: hidden;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .container {
+            text-align: center;
+        }
+
+        .big-heart {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            margin: 0 auto;
+        }
+
+        .small-heart {
+            position: absolute;
+            width: 25px;
+            height: 25px;
+           
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        .small-heart:before,
+        .small-heart:after {
+            content: "";
+            position: absolute;
+            width: 25px;
+            height: 40px;
+            background: transparent;
+            border: 3px solid #ff6b9d;
+            border-radius: 25px 25px 0 0;
+            transition: border-color 1s ease;
+            box-sizing: border-box;
+        }
+
+        .small-heart:before {
+            left: 12.5px;
+            transform: rotate(-45deg);
+            transform-origin: 0 100%;
+        }
+
+        .small-heart:after {
+            left: 0;
+            transform: rotate(45deg);
+            transform-origin: 100% 100%;
+        }
+
+        .message {
+            margin-top: 50px;
+            color: white;
+            font-size: 32px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: fadeIn 2s ease-in;
+        }
+
+        .submessage {
+            margin-top: 20px;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 18px;
+            font-style: italic;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .color1 .small-heart:before,
+        .color1 .small-heart:after {
+            border-color: #ff6b9d;
+        }
+
+        .color2 .small-heart:before,
+        .color2 .small-heart:after {
+            border-color: #f06292;
+        }
+
+        .color3 .small-heart:before,
+        .color3 .small-heart:after {
+            border-color: #ec407a;
+        }
+
+        .color4 .small-heart:before,
+        .color4 .small-heart:after {
+            border-color: #e91e63;
+        }
+
+        .color5 .small-heart:before,
+        .color5 .small-heart:after {
+            border-color: #ff4081;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="big-heart" id="bigHeart"></div>
+        <div class="message">Seni Çookkk Seviyorummm ❤️</div>
+        <div class="submessage"> Sen, kalbimin en kuytu köşesinde bile yankılanan o huzurlu melodisin.<br>
+             Sadece yanımda olman bile, tüm karmaşayı susturmaya yetiyor.<br>
+              Bakışlarında kaybolduğumda, dünyanın geri kalanının bir önemi kalmıyor.<br> 
+               Sen, ruhumun aradığı o eksik parçanın ta kendisisin. Seni sevmek, nefes almak...<br> 
+            İyi ki varsın, sen benim en büyük şansımsın.</div>
+    </div>
+   
+
+    <script>
+        const bigHeart = document.getElementById('bigHeart');
+        const colors = ['color1', 'color2', 'color3', 'color4', 'color5'];
+        let currentColorIndex = 0;
+
+        const heartPositions = [
+            // Sol üst lob
+            {left: 60, top: 40}, {left: 50, top: 50}, {left: 45, top: 65},
+            {left: 42, top: 80}, {left: 42, top: 95}, {left: 45, top: 110},
+            {left: 70, top: 30}, {left: 85, top: 25}, {left: 100, top: 25},
+            
+            // Sağ üst lob
+            {left: 240, top: 40}, {left: 250, top: 50}, {left: 255, top: 65},
+            {left: 258, top: 80}, {left: 258, top: 95}, {left: 255, top: 110},
+            {left: 230, top: 30}, {left: 215, top: 25}, {left: 200, top: 25},
+            
+            // Orta çukur
+            {left: 150, top: 55}, {left: 135, top: 40}, {left: 165, top: 40},
+            {left: 120, top: 45}, {left: 180, top: 45},
+            
+            // Sol kenar (aşağı doğru)
+            {left: 50, top: 125}, {left: 58, top: 140}, {left: 68, top: 155},
+            {left: 80, top: 170}, {left: 95, top: 185}, {left: 110, top: 198},
+            
+            // Sağ kenar (aşağı doğru)
+            {left: 250, top: 125}, {left: 242, top: 140}, {left: 232, top: 155},
+            {left: 220, top: 170}, {left: 205, top: 185}, {left: 190, top: 198},
+            
+            // Alt uç (V noktası)
+            {left: 125, top: 210}, {left: 140, top: 220}, {left: 150, top: 220},
+            {left: 160, top: 208}, {left: 175, top: 208}
+        ];
+
+        // Küçük kalpleri oluştur
+        heartPositions.forEach((pos, index) => {
+            const heart = document.createElement('div');
+            heart.className = 'small-heart';
+            heart.style.left = pos.left + 'px';
+            heart.style.top = pos.top + 'px';
+            heart.style.animationDelay = (index * 0.1) + 's';
+            bigHeart.appendChild(heart);
+        });
+
+        // Renk değiştirme
+        function changeColor() {
+            bigHeart.className = 'big-heart ' + colors[currentColorIndex];
+            currentColorIndex = (currentColorIndex + 1) % colors.length;
+        }
+
+        // İlk rengi ayarla
+        changeColor();
+
+        // Her 5 saniyede bir renk değiştir
+        setInterval(changeColor, 5000);
+    </script>
+</body>
+</html>

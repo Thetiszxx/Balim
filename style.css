@@ -1,0 +1,56 @@
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    background-color: #f0f0f0; /* Açık arka plan */
+    overflow: hidden; /* Taşmaları gizle */
+}
+
+#heart-container {
+    position: relative;
+    width: 300px; /* Kalbin toplam genişliği */
+    height: 300px; /* Kalbin toplam yüksekliği */
+    animation: color-shift 5s infinite; /* 5 saniyelik renk değiştirme animasyonu */
+}
+
+/* Küçük Kalp Stilleri */
+.mini-heart {
+    width: 10px;
+    height: 10px;
+    background-color: currentColor; /* current-color kullanılarak ana animasyona bağlanacak */
+    position: absolute;
+    transform: rotate(-45deg); /* Kareyi kalp şekli için döndür */
+    opacity: 0.8;
+    transition: background-color 0.5s ease; /* Renk geçişini yumuşatır */
+}
+
+.mini-heart::before,
+.mini-heart::after {
+    content: '';
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background-color: inherit;
+    border-radius: 50%; /* Daire şekli */
+}
+
+.mini-heart::before {
+    top: -5px;
+    left: 0;
+}
+
+.mini-heart::after {
+    top: 0;
+    left: 5px;
+}
+
+/* Renk Değiştirme Animasyonu */
+@keyframes color-shift {
+    0%   { color: #ff69b4; } /* Sıcak pembe */
+    25%  { color: #ff4500; } /* Turuncu-kırmızı */
+    50%  { color: #8a2be2; } /* Mavi-mor */
+    75%  { color: #00ced1; } /* Turkuaz */
+    100% { color: #ff69b4; } /* Başa dön */
+}
